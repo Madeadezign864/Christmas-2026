@@ -55,6 +55,8 @@
         }
     }
 
+
+
     function openWiseMen(event) {
         event.stopPropagation();
         audio.pause();
@@ -62,7 +64,7 @@
     }
     window.addEventListener('load', () => {
     startBackgroundAudio();
-});
+}
 
     document.addEventListener('click', startBackgroundAudio, { once: true });
     document.addEventListener('keydown', startBackgroundAudio, { once: true });
