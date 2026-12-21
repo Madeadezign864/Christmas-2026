@@ -104,4 +104,5 @@
         object-fit: cover;
         border-radius: 10px;
         box-shadow: 0 0 20px rgba(31, 23, 23, 0.5);
+        cursor: pointer;
     }
