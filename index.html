@@ -55,16 +55,11 @@
         }
     }
 
-
-
     function openWiseMen(event) {
         event.stopPropagation();
         audio.pause();
         window.location.href = 'WiseMen.html';
     }
-    window.addEventListener('load', () => {
-    startBackgroundAudio();
-}
 
     document.addEventListener('click', startBackgroundAudio, { once: true });
     document.addEventListener('keydown', startBackgroundAudio, { once: true });
