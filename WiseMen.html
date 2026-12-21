@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiseMen</title>
+    <link rel="stylesheet" href="WiseMenStyle.css">
+
+</head>
+<body>
+
+<!-- Snowflakes -->
+<script>
+    // Generate snowflakes dynamically
+    const snowflakes = 30;
+    for (let i = 0; i < snowflakes; i++) {
+        let snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'em';
+        snowflake.style.animationDuration = (Math.random() * 5 + 3) + 's';
+        snowflake.innerHTML = '❄';
+        document.body.appendChild(snowflake);
+    }
+
+</script>
+
+<!-- Card Content -->
+<div class="card">
+    <div class="tree"></div>
+    <h1>The Magi follow their instincts, and found the Real King!</h1>
+    <p class="tree">The real story is that actually Jesus created so much fear and consternation in the mind of Herod, King of Judea, because it was said that Jesus was a king descendant from the Royal Tribe of David. Herod knew he himself was a usurper.Jesus was the fulfillment of the prophecy of Micah; 'for out of you will come a ruler' Micah 5:2-4, 'he will shepherd my people Israel' Matt 2:6. </p>
+    <img src="images/ThreeWiseMen.jpg" width="760" height="700" alt="the three wise men">
+    <div class="navigation">
+        <a href="index.html" class="back" onclick="returnToIndex(event)">Back</a>
+        <button onclick="openMangerScene(event)">Next</button>  
+    </div>
+</div>
+<audio id="bg-audio" autoplay loop preload="auto">
+    <source src="./images/cintermon-christmas-vlog-623996.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+<script>
+    const audio = document.getElementById('bg-audio');
+
+    function startBackgroundAudio() {
+        if (audio.paused) {
+            audio.play().catch(error => {
+                if (error.name !== 'NotAllowedError') {
+                    console.error('Background music playback failed:', error);
+                }
+            });
+        }
+    }
+
+    function returnToIndex(event) {
+        event.stopPropagation();
+        audio.pause();
+        window.location.href = 'index.html';
+    }
+
+    function openMangerScene(event) {
+        event.stopPropagation();
+        audio.pause();
+        window.location.href = 'MangerScene.html';
+    }
+
+    document.addEventListener('click', startBackgroundAudio, { once: true });
+    document.addEventListener('keydown', startBackgroundAudio, { once: true });
+    window.addEventListener('pageshow', startBackgroundAudio);
+    window.addEventListener('pagehide', () => audio.pause());
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            audio.pause();
+        } else {
+            startBackgroundAudio();
+        }
+    });
+</script>
+</body>
+</html>
+
+    
+
+
+    

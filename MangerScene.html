@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WiseMen</title>
+    <link rel="stylesheet" href="WiseMenStyle.css">
+    
+</head>
+<body>
+
+<!-- Snowflakes -->
+<script>
+    // Generate snowflakes dynamically
+    const snowflakes = 30;
+    for (let i = 0; i < snowflakes; i++) {
+        let snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'em';
+        snowflake.style.animationDuration = (Math.random() * 5 + 3) + 's';
+        snowflake.innerHTML = '❄';
+        document.body.appendChild(snowflake);
+    }
+
+
+</script>
+
+<!-- Card Content -->
+<div class="card">
+    <div class="tree"></div>
+    <h1>Has the real message of Christmas been obscured in delivery ?</h1>
+    <p class="tree">Herod had all the babies under two years old killed in his attempt to eliminate the newborn king.The Magi never returned to report their findings to King Herod. At the same time Joseph was warned by an Angel in a dream; to take the child and flee to Egypt. They remained there until Herod died, but did not return to Judea, because one of Herod's sons, Archelaus,  replaced Herod and was as evil as his father. Hence Joseph, Mary and Jesus went to live in Nazarith, in Galilee. The rest is history. </p>
+    <img src="images/MangerScene.jpg" width="760" height="700" alt="Nativity Scene">
+    <div class="navigation">
+        <a href="WiseMen.html" class="back" onclick="returnToWiseMen(event)">Back</a>
+    </div>
+    <div class="message">
+        <h1>Merry Christmas All..</h1>
+    </div>
+</div>
+<audio id="bg-audio" autoplay loop preload="auto">
+    <source src="./images/cinematic-soul-christmas-eve-633549.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+<script>
+    const audio = document.getElementById('bg-audio');
+
+    function startBackgroundAudio() {
+        if (audio.paused) {
+            audio.play().catch(error => {
+                if (error.name !== 'NotAllowedError') {
+                    console.error('Background music playback failed:', error);
+                }
+            });
+        }
+    }
+
+    function returnToWiseMen(event) {
+        event.stopPropagation();
+        audio.pause();
+        window.location.href = 'WiseMen.html';
+    }
+
+    document.addEventListener('click', startBackgroundAudio, { once: true });
+    document.addEventListener('keydown', startBackgroundAudio, { once: true });
+    window.addEventListener('pageshow', startBackgroundAudio);
+    window.addEventListener('pagehide', () => audio.pause());
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            audio.pause();
+        } else {
+            startBackgroundAudio();
+        }
+    });
+</script>
+</body>
+</html>
+
+    
+
+
+    

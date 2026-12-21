@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Christmas 2026</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Snowflakes -->
+<script>
+    // Generate snowflakes dynamically
+    const snowflakes = 30;
+    for (let i = 0; i < snowflakes; i++) {
+        let snowflake = document.createElement('div');
+        snowflake.className = 'snowflake';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'em';
+        snowflake.style.animationDuration = (Math.random() * 5 + 3) + 's';
+        snowflake.innerHTML = '❄';
+        document.body.appendChild(snowflake);
+    }
+
+</script>
+
+<!-- Card Content -->
+<div class="card"    >
+    <div class="tree"></div>
+    <h1>What Christmas Means to You?</h1>
+    <p class="tree">For most people Christmas is a time for family, friends, and festive celebrations.The only thing that's real is Santa Claus, because he brings real gifts, real happiness!</p>
+    <img src="images/SantaDrinkingCoke.png" width="760" height="800" alt="Santa drinking a coke">
+    <button onclick="openWiseMen(event)">Next</button>
+</div>
+  <div class="row ">
+     <audio id="bg-audio" autoplay loop preload="auto">
+        <source src="./images/mickeyscat-santa-dreams-christmas-background-music-no-copyright-640453.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+  </div>
+<script>
+    const audio = document.getElementById('bg-audio');
+
+    function startBackgroundAudio() {
+        if (audio.paused) {
+            audio.play().catch(error => {
+                if (error.name !== 'NotAllowedError') {
+                    console.error('Background music playback failed:', error);
+                }
+            });
+        }
+    }
+
+    function openWiseMen(event) {
+        event.stopPropagation();
+        audio.pause();
+        window.location.href = 'WiseMen.html';
+    }
+
+    document.addEventListener('click', startBackgroundAudio, { once: true });
+    document.addEventListener('keydown', startBackgroundAudio, { once: true });
+    window.addEventListener('pageshow', startBackgroundAudio);
+    window.addEventListener('pagehide', () => audio.pause());
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            audio.pause();
+        } else {
+            startBackgroundAudio();
+        }
+    });
+</script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
+
+    
