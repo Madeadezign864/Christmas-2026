@@ -1,0 +1,148 @@
+  body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: linear-gradient(#7196be, #1b263b);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        overflow: hidden;
+    }
+
+    /* Snow animation */
+    .snowflake {
+        position: fixed;
+        top: -10px;
+        color: white;
+        font-size: 1em;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* Card styling */
+    .card {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        width: min(820px, calc(100vw - 24px));
+        height: calc(100vh - 24px);
+        height: calc(100dvh - 24px);
+        margin: 12px auto;
+        padding: clamp(10px, 2vw, 20px);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        text-align: center;
+    }
+
+    .card h1 {
+        color: #d62828;
+        font-size: clamp(1.25rem, 3vw, 2rem);
+        line-height: 1.15;
+        margin: 0 0 8px;
+    }
+
+    .card p {
+        color: #333;
+        font-size: clamp(1rem, 2.1vw, 1.4rem);
+        line-height: 1.25;
+    }
+
+    .tree {
+      font-family: "Roboto Condensed", sans-serif;
+      font-optical-sizing: auto;
+      font-weight:500;
+      font-style: italic;
+      padding-left:20px;
+      padding-right:20px;
+      text-align: justify;
+      color:rgb(44, 132, 12) !important;
+        font-size: clamp(1rem, 2.1vw, 1.4rem);
+        line-height: 1.25;
+        margin: 8px 0;
+       
+    }
+    h1{
+        color: #d62828;
+        font-size: 2em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(133, 95, 95, 0.5);
+    }
+    
+      button{
+        display: inline-block;
+        padding: 7px 14px;
+        margin-top: 20px;
+        background-color: #d62828;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        text-align: center;
+        letter-spacing: 1px;
+        font-size:1em;
+        font-weight: 500;
+        margin-right:20px;  
+       font-family: "Roboto Condensed", sans-serif;
+         box-shadow: 0 0 20px rgba(31, 23, 23, 0.5);
+         cursor: pointer;
+
+    }
+    .card > button {
+        align-self: center;
+        flex: 0 0 auto;
+        margin-top: clamp(8px, 2vh, 16px);
+    }
+    img{
+        display: block;
+        flex: 1 1 0;
+        min-height: 0;
+        width: 100%;
+        height: 0;
+        margin: 0 auto;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(31, 23, 23, 0.5);
+        cursor: pointer;
+    }
+
+
+     /* Music image container styling */
+
+    .music-image-container {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.music-image-container img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#startMusicBtn {
+    position: absolute;
+    top: 72%;
+    left:18%;
+    transform: translate(-50%, -50%);
+    padding: 8px 10px;
+    background: rgba(0, 80, 0, 0.85);
+    color: white;
+    opacity: 0.5;
+    text-align: center;
+
+    font-size: 22px;
+    font-weight: bold;
+
+  
+    border-radius: 12px;
+
+    cursor: pointer;
+    z-index: 10;
+}
+
+#startMusicBtn:hover {
+    background: darkred;
+}
